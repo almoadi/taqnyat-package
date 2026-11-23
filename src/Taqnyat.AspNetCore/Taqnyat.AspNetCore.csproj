@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Taqnyat.AspNetCore</RootNamespace>
+    <AssemblyName>Taqnyat.AspNetCore</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <PropertyGroup Label="NuGet package">
+    <IsPackable>true</IsPackable>
+    <PackageId>Taqnyat.AspNetCore</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Taqnyat.AspNetCore contributors</Authors>
+    <Description>ASP.NET Core client for the Taqnyat SMS and OTP (Verify) APIs: dependency-injection friendly, fully configurable from appsettings, with typed results for every documented status and error code.</Description>
+    <PackageTags>taqnyat;sms;otp;verify;saudi;aspnetcore;dotnet</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/almoadi/taqnyat-package</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup Label="Internals are exercised by the test projects">
+    <InternalsVisibleTo Include="Taqnyat.AspNetCore.UnitTests" />
+    <InternalsVisibleTo Include="Taqnyat.AspNetCore.IntegrationTests" />
+    <InternalsVisibleTo Include="Taqnyat.AspNetCore.TestKit" />
+    <InternalsVisibleTo Include="Taqnyat.AspNetCore.LiveTests" />
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+  </ItemGroup>
+
+</Project>

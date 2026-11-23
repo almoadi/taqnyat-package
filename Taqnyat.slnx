@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Taqnyat.AspNetCore/Taqnyat.AspNetCore.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Taqnyat.AspNetCore.TestKit/Taqnyat.AspNetCore.TestKit.csproj" />
+    <Project Path="tests/Taqnyat.AspNetCore.UnitTests/Taqnyat.AspNetCore.UnitTests.csproj" />
+    <Project Path="tests/Taqnyat.AspNetCore.IntegrationTests/Taqnyat.AspNetCore.IntegrationTests.csproj" />
+    <Project Path="tests/Taqnyat.AspNetCore.LiveTests/Taqnyat.AspNetCore.LiveTests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/Taqnyat.Sample.Api/Taqnyat.Sample.Api.csproj" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="README.md" />
+  </Folder>
+</Solution>
