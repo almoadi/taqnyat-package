@@ -29,7 +29,8 @@ public static class OtpBuilderExtensions
         TaqnyatHttpClientRegistration.Add(services, OtpApiClient.HttpClientName, TaqnyatApi.Otp, sendBearerHeader: false);
 
         services.TryAddSingleton<OtpResponseParser>();
-        services.TryAddSingleton<IOtpApiClient, OtpApiClient>();
+        services.TryAddSingleton<OtpApiClient>();
+        services.TryAddSingleton<IOtpApiClient>(provider => new InstrumentedOtpApiClient(provider.GetRequiredService<OtpApiClient>()));
 
         services.TryAddSingleton<OtpRules>();
         services.TryAddSingleton<OtpPhonePreparer>();

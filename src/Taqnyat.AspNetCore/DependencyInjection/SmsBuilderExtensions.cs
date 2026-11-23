@@ -30,7 +30,8 @@ public static class SmsBuilderExtensions
 
         // transport
         services.TryAddSingleton<SmsErrorMapper>();
-        services.TryAddSingleton<ISmsApiClient, SmsApiClient>();
+        services.TryAddSingleton<SmsApiClient>();
+        services.TryAddSingleton<ISmsApiClient>(provider => new InstrumentedSmsApiClient(provider.GetRequiredService<SmsApiClient>()));
 
         // rules and preparation
         services.TryAddSingleton<SmsRules>();
