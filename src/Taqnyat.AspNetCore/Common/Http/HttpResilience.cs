@@ -1,5 +1,7 @@
 using Microsoft.Extensions.Http.Resilience;
+
 using Polly;
+
 using Taqnyat.AspNetCore.Common.Configuration;
 
 namespace Taqnyat.AspNetCore.Common.Http;

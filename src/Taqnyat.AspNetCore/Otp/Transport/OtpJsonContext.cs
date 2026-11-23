@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+
 using Taqnyat.AspNetCore.Otp.Transport.Wire;
 
 namespace Taqnyat.AspNetCore.Otp.Transport;

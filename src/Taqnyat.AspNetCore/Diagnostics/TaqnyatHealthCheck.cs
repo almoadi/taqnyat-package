@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+
 using Taqnyat.AspNetCore.Sms.Contracts;
 
 namespace Taqnyat.AspNetCore.Diagnostics;

@@ -1,4 +1,5 @@
 using System.Text.Json;
+
 using Taqnyat.AspNetCore.Otp.Configuration;
 using Taqnyat.AspNetCore.Otp.Contracts;
 using Taqnyat.AspNetCore.Otp.Transport;

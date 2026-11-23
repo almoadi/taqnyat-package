@@ -1,0 +1,48 @@
+name: Live tests (real Taqnyat API)
+
+# Manual only: these call api.taqnyat.sa. Tier 3 sends real messages that cost money.
+on:
+  workflow_dispatch:
+    inputs:
+      schedule:
+        description: "Tier 2: schedule an SMS 3 days ahead and cancel it (refunded on cancel)"
+        type: boolean
+        default: false
+      send:
+        description: "Tier 3: send a real SMS and OTP (COSTS MONEY)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    # Create a protected "taqnyat-live" environment with the secrets below and required reviewers.
+    environment: taqnyat-live
+    env:
+      TAQNYAT_LIVE: "1"
+      TAQNYAT_TOKEN: ${{ secrets.TAQNYAT_TOKEN }}
+      TAQNYAT_SENDER: ${{ secrets.TAQNYAT_SENDER }}
+      TAQNYAT_TEST_RECIPIENT: ${{ secrets.TAQNYAT_TEST_RECIPIENT }}
+      TAQNYAT_LIVE_SCHEDULE: ${{ inputs.schedule && '1' || '' }}
+      TAQNYAT_LIVE_SEND: ${{ inputs.send && '1' || '' }}
+      TAQNYAT_RECORD_DIR: ${{ github.workspace }}/live-recordings
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Run live tests
+        run: dotnet test tests/Taqnyat.AspNetCore.LiveTests --configuration Release --logger "console;verbosity=detailed"
+
+      # Recordings are sanitised (token and phone numbers removed) and settle the questions in docs/doc-quirks.md.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-recordings
+          path: live-recordings/*.jsonl
+          if-no-files-found: ignore

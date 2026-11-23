@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
+
 using Microsoft.Extensions.Options;
+
 using Taqnyat.AspNetCore.Common.Results;
 using Taqnyat.AspNetCore.Otp.Configuration;
 using Taqnyat.AspNetCore.Otp.Contracts;

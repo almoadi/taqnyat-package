@@ -1,6 +1,8 @@
 using System.Net.Http.Headers;
+
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+
 using Taqnyat.AspNetCore.Common.Auth;
 using Taqnyat.AspNetCore.Common.Configuration;
 

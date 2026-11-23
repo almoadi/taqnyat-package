@@ -1,7 +1,9 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+
 using Microsoft.Extensions.Options;
+
 using Taqnyat.AspNetCore.Common.Results;
 using Taqnyat.AspNetCore.Otp.Configuration;
 

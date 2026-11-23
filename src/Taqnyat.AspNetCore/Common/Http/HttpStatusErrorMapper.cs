@@ -1,4 +1,5 @@
 using System.Net;
+
 using Taqnyat.AspNetCore.Common.Results;
 
 namespace Taqnyat.AspNetCore.Common.Http;

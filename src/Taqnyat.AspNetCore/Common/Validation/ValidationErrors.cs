@@ -1,5 +1,7 @@
 using System.Collections.ObjectModel;
+
 using Microsoft.Extensions.Options;
+
 using Taqnyat.AspNetCore.Common.Results;
 
 namespace Taqnyat.AspNetCore.Common.Validation;

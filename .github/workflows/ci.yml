@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore Taqnyat.slnx
+
+      - name: Check formatting
+        run: dotnet format Taqnyat.slnx --verify-no-changes --no-restore
+
+      - name: Build (warnings are errors)
+        run: dotnet build Taqnyat.slnx --configuration Release --no-restore
+
+      # Unit + fake-server integration tests run offline. Live tests are skipped unless TAQNYAT_LIVE is set.
+      - name: Test
+        run: dotnet test Taqnyat.slnx --configuration Release --no-build --logger "trx;LogFileName=results.trx"
+
+      - name: Pack
+        run: dotnet pack src/Taqnyat.AspNetCore --configuration Release --no-build --output artifacts
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nuget-package
+          path: artifacts/*.nupkg
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: "**/results.trx"

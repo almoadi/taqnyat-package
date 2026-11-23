@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+
 using Taqnyat.AspNetCore.DependencyInjection;
 
 namespace Taqnyat.AspNetCore.LiveTests;

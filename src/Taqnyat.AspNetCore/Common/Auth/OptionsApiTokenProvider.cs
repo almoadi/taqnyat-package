@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Options;
+
 using Taqnyat.AspNetCore.Common.Configuration;
 
 namespace Taqnyat.AspNetCore.Common.Auth;
