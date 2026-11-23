@@ -4,7 +4,6 @@
     <RootNamespace>Taqnyat.AspNetCore</RootNamespace>
     <AssemblyName>Taqnyat.AspNetCore</AssemblyName>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
 
   <PropertyGroup Label="NuGet package">

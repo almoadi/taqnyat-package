@@ -1,0 +1,4 @@
+# Tests use descriptive snake_case names (Rejects_malformed_input); the library naming rule does not apply here.
+[*.cs]
+dotnet_diagnostic.CA1707.severity = none
+dotnet_diagnostic.CA1861.severity = none
