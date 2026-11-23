@@ -20,6 +20,25 @@ public static class FakeTaqnyatEndpoints
 
     private sealed record Operation(string Method, FakeRoute Route, Func<HttpContext, FakeTaqnyatState, Task<FakeResponse>> Behaviour);
 
+    /// <summary>Records every request (for assertions) and exposes its body to the handlers.</summary>
+    public static void UseRequestCapture(IApplicationBuilder app, FakeTaqnyatState state) =>
+        app.Use(async (ctx, next) =>
+        {
+            ctx.Request.EnableBuffering();
+            using var reader = new StreamReader(ctx.Request.Body, leaveOpen: true);
+            var body = await reader.ReadToEndAsync(ctx.RequestAborted);
+            ctx.Request.Body.Position = 0;
+            ctx.Items[BodyItemKey] = body;
+
+            state.Capture(new CapturedRequest(
+                ctx.Request.Method,
+                ctx.Request.Path.Value ?? string.Empty,
+                ctx.Request.QueryString.Value ?? string.Empty,
+                ctx.Request.Headers.Authorization.ToString() is { Length: > 0 } auth ? auth : null,
+                body.Length == 0 ? null : body));
+            await next();
+        });
+
     public static void Map(IEndpointRouteBuilder app, FakeTaqnyatState state)
     {
         MapPath(app, state, "/system/status", new Operation("GET", FakeRoute.SystemStatus, (_, _) => Task.FromResult(SmsScenarios.Operational())));

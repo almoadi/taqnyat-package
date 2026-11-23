@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>Taqnyat.AspNetCore.FakeServer</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Taqnyat.AspNetCore.TestKit\Taqnyat.AspNetCore.TestKit.csproj" />
+  </ItemGroup>
+
+</Project>

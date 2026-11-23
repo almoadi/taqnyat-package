@@ -36,22 +36,7 @@ public sealed class FakeTaqnyatServer : IAsyncDisposable
         builder.Logging.ClearProviders();
 
         var app = builder.Build();
-        app.Use(async (ctx, next) =>
-        {
-            ctx.Request.EnableBuffering();
-            using var reader = new StreamReader(ctx.Request.Body, leaveOpen: true);
-            var body = await reader.ReadToEndAsync(ctx.RequestAborted);
-            ctx.Request.Body.Position = 0;
-            ctx.Items[FakeTaqnyatEndpoints.BodyItemKey] = body;
-
-            state.Capture(new CapturedRequest(
-                ctx.Request.Method,
-                ctx.Request.Path.Value ?? string.Empty,
-                ctx.Request.QueryString.Value ?? string.Empty,
-                ctx.Request.Headers.Authorization.ToString() is { Length: > 0 } auth ? auth : null,
-                body.Length == 0 ? null : body));
-            await next();
-        });
+        FakeTaqnyatEndpoints.UseRequestCapture(app, state);
         FakeTaqnyatEndpoints.Map(app, state);
 
         await app.StartAsync();

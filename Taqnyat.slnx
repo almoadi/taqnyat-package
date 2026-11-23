@@ -4,6 +4,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Taqnyat.AspNetCore.TestKit/Taqnyat.AspNetCore.TestKit.csproj" />
+    <Project Path="tests/Taqnyat.AspNetCore.FakeServer/Taqnyat.AspNetCore.FakeServer.csproj" />
     <Project Path="tests/Taqnyat.AspNetCore.UnitTests/Taqnyat.AspNetCore.UnitTests.csproj" />
     <Project Path="tests/Taqnyat.AspNetCore.IntegrationTests/Taqnyat.AspNetCore.IntegrationTests.csproj" />
     <Project Path="tests/Taqnyat.AspNetCore.LiveTests/Taqnyat.AspNetCore.LiveTests.csproj" />
