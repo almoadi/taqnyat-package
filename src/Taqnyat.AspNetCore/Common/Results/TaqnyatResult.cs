@@ -52,6 +52,13 @@ public sealed class TaqnyatResult<T>
         return IsSuccess ? TaqnyatResult<TOut>.Success(map(Value)) : TaqnyatResult<TOut>.Failure(Error);
     }
 
+    /// <summary>Chains a step that can itself fail; failures short-circuit.</summary>
+    public TaqnyatResult<TOut> Bind<TOut>(Func<T, TaqnyatResult<TOut>> next)
+    {
+        ArgumentNullException.ThrowIfNull(next);
+        return IsSuccess ? next(Value) : TaqnyatResult<TOut>.Failure(Error);
+    }
+
     /// <summary>Collapses the result into a single value by handling both outcomes.</summary>
     public TOut Match<TOut>(Func<T, TOut> onSuccess, Func<TaqnyatError, TOut> onFailure)
     {
