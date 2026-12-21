@@ -16,7 +16,7 @@ public class OtpResultInterpreterTests
         return new OtpResultInterpreter(new TestOptionsMonitor<OtpOptions>(options));
     }
 
-    public static TheoryData<int> Codes() => [.. DocumentedOtpResults.Codes];
+    public static TheoryData<int> Codes() => new(DocumentedOtpResults.Codes);
 
     [Theory]
     [MemberData(nameof(Codes))]
