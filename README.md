@@ -71,40 +71,31 @@ dotnet run --project tests/Taqnyat.AspNetCore.FakeServer -- --urls http://localh
 ASPNETCORE_ENVIRONMENT=Development dotnet run --project samples/Taqnyat.Sample.Api
 ```
 
-## Publishing
-
-Pushing a tag `vX.Y.Z` runs [`publish.yml`](.github/workflows/publish.yml): it tests, then packs and publishes **both**
-`Taqnyat.AspNetCore` and `Taqnyat.AspNetCore.TestKit` at version `X.Y.Z` to GitHub Packages, using the workflow's own
-`GITHUB_TOKEN` (no personal access token). The feed is private, like this repository:
-
-```
-https://nuget.pkg.github.com/almoadi/index.json
-```
+## Install
 
 ```bash
-git tag v0.1.0 && git push origin v0.1.0
+dotnet add package Taqnyat.AspNetCore
+dotnet add package Taqnyat.AspNetCore.TestKit   # tests only: the in-process fake of the Taqnyat API
 ```
 
-To restore the packages, a consumer needs one of:
+## Publishing
 
-* **a token with `read:packages`** on the feed (a personal access token for local work; never commit it), or
-* **Actions access** granted on each package: *Package settings → Manage Actions access → add the consuming repository*.
-  That repository's workflows can then restore with their own `GITHUB_TOKEN` (`permissions: packages: read`).
+Pushing a tag `vX.Y.Z` runs [`publish.yml`](.github/workflows/publish.yml): it tests, then packs **both**
+`Taqnyat.AspNetCore` and `Taqnyat.AspNetCore.TestKit` at version `X.Y.Z` and publishes them to:
 
-```xml
-<!-- nuget.config in the consuming repository; the token comes from an environment variable -->
-<configuration>
-  <packageSources>
-    <add key="taqnyat" value="https://nuget.pkg.github.com/almoadi/index.json" />
-  </packageSources>
-  <packageSourceCredentials>
-    <taqnyat>
-      <add key="Username" value="almoadi" />
-      <add key="ClearTextPassword" value="%GH_PACKAGES_TOKEN%" />
-    </taqnyat>
-  </packageSourceCredentials>
-</configuration>
+* **nuget.org**, through [trusted publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing): the
+  workflow's GitHub token is exchanged for a key that lasts about an hour. No API key is stored. The policy on
+  nuget.org names owner `o.almoadi`, repository `almoadi/taqnyat-package`, workflow `publish.yml` and no environment;
+  renaming the workflow file needs the policy changed too.
+* **GitHub Packages** (`https://nuget.pkg.github.com/almoadi/index.json`), with the workflow's own `GITHUB_TOKEN`.
+  Restoring from that feed needs a token with `read:packages`, even though the package is public; nuget.org needs none.
+
+```bash
+git tag v0.1.1-preview.1 && git push origin v0.1.1-preview.1
 ```
+
+A version can never be published twice or deleted from nuget.org (only unlisted), so tag a `-preview` until the live
+tests have run against the real API.
 
 ## Status
 

@@ -1,6 +1,7 @@
 name: Publish
 
-# Pushing a tag such as v0.1.0 publishes both packages to GitHub Packages (https://nuget.pkg.github.com/<owner>/index.json).
+# Pushing a tag such as v0.1.0 publishes both packages to GitHub Packages (https://nuget.pkg.github.com/<owner>/index.json)
+# and to nuget.org, through nuget.org trusted publishing: no API key is stored anywhere.
 on:
   push:
     tags: ["v*"]
@@ -8,6 +9,8 @@ on:
 permissions:
   contents: read
   packages: write
+  # Lets the job ask GitHub for the OIDC token that nuget.org trusted publishing exchanges for a short-lived key.
+  id-token: write
 
 jobs:
   publish:
@@ -37,4 +40,19 @@ jobs:
           dotnet nuget push "out/*.nupkg"
           --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
           --api-key "${{ secrets.GITHUB_TOKEN }}"
+          --skip-duplicate
+
+      # Matches the trusted publishing policy on nuget.org: owner o.almoadi, repository almoadi/taqnyat-package,
+      # workflow publish.yml, no environment. The key it returns lasts about an hour and is never stored.
+      - name: Sign in to nuget.org
+        id: nuget
+        uses: NuGet/login@v1
+        with:
+          user: o.almoadi
+
+      - name: Push to nuget.org
+        run: >
+          dotnet nuget push "out/*.nupkg"
+          --source "https://api.nuget.org/v3/index.json"
+          --api-key "${{ steps.nuget.outputs.NUGET_API_KEY }}"
           --skip-duplicate
