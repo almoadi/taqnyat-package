@@ -112,4 +112,7 @@ To restore the packages, a consumer needs one of:
 * **Not yet run against the real API** (no credential was available while building). The documentation is inconsistent in
   places; each uncertainty is listed with its configuration switch in [docs/doc-quirks.md](docs/doc-quirks.md) and is meant to be
   settled with one run of the live tests.
-* No license has been chosen yet — add a `LICENSE` file and `PackageLicenseExpression` before publishing.
+
+## License
+
+[MIT](LICENSE) © 2026 almoadi. Contributions are welcome: open an issue or a pull request.
